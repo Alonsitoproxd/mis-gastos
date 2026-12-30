@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis gastos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Mis gastos</h1>
+  <p>Yape: <strong>S/ <span id="saldoYape">0.00</span></strong></p>
+  <p>Efectivo: <strong>S/ <span id="saldoEfectivo">0.00</span></strong></p>
+  <p>Gastado: S/ <span id="total">0.00</span></p>
+
+  <h2>Salidas</h2>
+  <p>Hoy puedes gastar hasta <strong>S/ <span id="hoy">0.00</span></strong></p>
+  <p id="infoSemana"></p>
+  <p id="infoMes"></p>
+  <label>Tope semanal <input id="topeSemana" type="number" min="0"></label>
+  <label>Tope mensual <input id="topeMes" type="number" min="0"></label>
+
+  <div id="rapidos"></div>
+
+  <form id="formulario">
+    <select id="tipo">
+      <option>Gasto</option>
+      <option>Ingreso</option>
+    </select>
+    <input id="monto" type="number" min="0.10" step="0.10" placeholder="Monto" required>
+    <select id="categoria">
+      <option>Comida</option>
+      <option>Pasajes</option>
+      <option>Salida</option>
+      <option>Universidad</option>
+      <option>Gustos</option>
+      <option>Otros</option>
+    </select>
+    <select id="billetera">
+      <option>Yape</option>
+      <option>Efectivo</option>
+    </select>
+    <button>Guardar</button>
+  </form>
+
+<h2>Cuadre rápido</h2>
+<p>¿Te olvidaste de anotar? Pon cuánto tienes ahora.</p>
+<input id="realYape" type="number" min="0" step="0.10" placeholder="Tengo en Yape">
+<input id="realEfectivo" type="number" min="0" step="0.10" placeholder="Tengo en efectivo">
+<button id="cuadrar" type="button">Cuadrar</button>
+
+<h2>Resumen</h2>
+<input id="mesElegido" type="month">
+<p id="balance"></p>
+<ul id="porCategoria"></ul>
+<p id="consejo"></p>
+<button id="exportar" type="button">Exportar a Excel</button>
+<h2>Movimientos</h2>
+
+  <ul id="lista"></ul>
+  <script src="app.js"></script>
+</body>
+</html>
